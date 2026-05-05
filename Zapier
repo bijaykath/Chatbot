@@ -1,0 +1,59 @@
+Project Title: AI-Powered Retail Assistant: End-to-End Chatbot Design, Build & Deployment Using Zapier Automation.
+
+1. Problem Statement (The "Why")
+Retail businesses lose customers due to slow response times, repetitive support queries, and manual order tracking. The goal was to build an intelligent chatbot that handles 80%+ of routine customer interactions automatically without human intervention.
+
+Business Pain Points Addressed:
+Customers waiting hours for simple answers (store hours, return policies, product availability)
+Support agents overwhelmed with repetitive questions
+No 24/7 coverage for customer inquiries
+Manual order status lookups wasting agent time
+
+2. Architecture & Tech Stack
+Customer Message
+      ↓
+[Chat Interface] — Website widget 
+      ↓
+[AI Brain] — OpenAI GPT-4 
+      ↓
+[Zapier Automation Hub] — Orchestrates all business logic
+      ↓
+[Backend Integrations]
+  ├── Shopify(order data)
+  ├── Google Sheets (product catalog, FAQs)
+  ├── Gmail (email confirmations)
+  ├── Slack (agent escalation alerts)
+  └── CRM — HubSpot (customer records)
+
+3. What I Actually Built (Step by Step)
+Phase 1 — Design
+Mapped customer journey and identified top 15 intents (order status, returns, product questions, store hours, complaints)
+Designed conversation flows with decision trees using tools like Whimsical
+Defined escalation triggers (when the bot hands off to a human agent)
+
+Phase 2 — Build
+
+Created the chatbot using ManyChat 
+Trained the AI on a retail specific knowledge base return policies, FAQs, product catalog
+Built a system prompt that gives the AI a persona (friendly retail assistant)
+
+Phase 3 — Zapier Automation (The Core Integration Layer)
+This is where Zapier does the heavy lifting, describe these specific Zaps:
+Zap                        Trigger                                     Action
+Order Lookup               Customer asks "Where is my order?           Zapier queries Shopify → returns live tracking info
+Return Request             Customer says "I want to return"            Zapier creates a return ticket in Airtable + sends confirmation email via Gmail
+Lead Capture               New chat started                            Zapier adds contact to HubSpot CRM
+Escalation Alert           Bot confidence < threshold                  Zapier sends Slack message to human agent with full chat transcript
+Feedback Collection        Conversation ends                           Zapier logs rating to Google Sheets dashboard
+
+Phase 4 — Deploy
+
+Embedded chat widget on a retail website (WordPress)
+Connected to WhatsApp Business API for mobile customers
+Set up fallback handling and error responses
+
+Phase 5 — Monitor & Optimize
+
+Built a Google Sheets dashboard tracking: resolution rate, escalation rate, average response time
+A/B tested different greeting messages and response styles
+Retrained knowledge base weekly based on unanswered questions
